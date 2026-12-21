@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /.local/
+Disallow: /review-screenshots/
+Disallow: /scripts/
+# Templates and empty categories use page-level noindex; allow crawlers to read that directive.
+# Configure the actual site_url before adding the absolute Sitemap URL.

@@ -1,0 +1,16 @@
+review-screenshots/**
+.local/**
+scripts/**
+review-import-report.csv
+review-import-data.json
+sitemap-pending-paths.txt
+README.md
+IMPORT-VERIFICATION.md
+public-site.zip
+**/__pycache__/**
+seo-config.json
+seo-audit-report.csv
+SEO-AUDIT.md
+DEPLOYMENT.md
+review-catalog.json
+PUBLISHING.md

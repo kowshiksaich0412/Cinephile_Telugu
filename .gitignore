@@ -1,0 +1,11 @@
+review-screenshots/
+.local/
+dist/
+public-site.zip
+__pycache__/
+review-import-data.json
+review-import-report.csv
+seo-audit-report.csv
+.env
+.env.*
+*.log
