@@ -7,16 +7,16 @@
 | Source screenshots discovered | 168 |
 | Screenshots inspected and accounted for | 168 |
 | Imported reviews / individual imported HTML review pages | 168 |
-| New manually supplied reviews / total review pages | 1 / 169 |
+| New manually supplied reviews / total review pages | 2 / 170 |
 | Posters originally extracted (subsequently removed by owner request) | 159 |
 | Review images currently retained/published | 0 |
-| Current text-only review pages | 169 |
-| Reviews with complete publication dates | 169 |
+| Current text-only review pages | 170 |
+| Reviews with complete publication dates | 170 |
 | Source full-date labels / owner-confirmed year / owner-confirmed exact dates | 121 / 45 / 2 |
-| 2023 / 2024 / 2025 / 2026 reviews | 10 / 65 / 46 / 48 |
+| 2023 / 2024 / 2025 / 2026 reviews | 10 / 65 / 46 / 49 |
 | Exact publication date requires verification | 0 |
 | Imported reviews with numerical ratings | 158 |
-| New manual review with a provisional numerical rating | 1 |
+| New manual reviews with provisional numerical ratings | 2 |
 | Reviews with visual-only ratings | 3 |
 | Reviews originally without a rating | 6 |
 | Conflicting rating left unresolved | 1 |
@@ -24,10 +24,12 @@
 | Reviews requiring some manual verification | 24 |
 | Unprocessed screenshots | 0 |
 
-Owner confirmation: every original day/month date without a displayed year belongs to 2026, resolving 45 dates. The owner then confirmed Vrushakarma as 4 December 2026 and Alias Rukmini as 10 December 2026. The original relative screenshot labels remain in private audit data for provenance; no screenshot timestamp was used to derive those dates. All 169 reviews now have complete dates and are sorted newest to oldest across 2026, 2025, 2024 and 2023. Avengers: Doomsday (17 December 2026) now leads the archive, followed by Alias Rukmini and Vrushakarma. The homepage shows the latest six reviews. The date-verification-pending group and homepage notice are removed.
+Owner confirmation: every original day/month date without a displayed year belongs to 2026, resolving 45 dates. The owner then confirmed Vrushakarma as 4 December 2026 and Alias Rukmini as 10 December 2026. The original relative screenshot labels remain in private audit data for provenance; no screenshot timestamp was used to derive those dates. All 170 reviews now have complete dates and are sorted newest to oldest across 2026, 2025, 2024 and 2023. DADA (25 December 2026) now leads the archive, followed by Avengers: Doomsday and Alias Rukmini. The homepage shows the latest six reviews. The date-verification-pending group and homepage notice are removed.
 
 
 New manual publication: Avengers: Doomsday was added on 17 December 2026 using the owner-supplied text. Its 3/5 is labelled provisional in the article and listings; Article structured data does not misrepresent it as a confirmed final reviewRating. It is not an Instagram screenshot import, so the screenshot report remains 168 rows. No external poster, release details or Instagram link was invented. The private draft preview links to the published article, and all private drafts/source files remain excluded from the public package.
+
+DADA was added on 25 December 2026 using the owner-supplied spoiler-free review. Its suggested 1.5/5 score remains provisional in the article and listings. All substantive source paragraphs are retained in the existing review format; draft-only editorial notes remain private. The archive now includes two manual publications alongside the 168 original imports.
 
 ## Source verification queue
 
@@ -43,7 +45,7 @@ Recheck correction: Raayan's original publication date is 26 July 2024 (previous
 
 The validator now independently compares all 121 source full dates and 45 original day/month labels with the owner-confirmed 2026 year against private source OCR, plus the two exact dates confirmed by the owner, in addition to checking generated-file consistency. All 158 numerical ratings are corroborated: 137 by readable source OCR and 21 difficult labels by a separate visually re-read evidence record. Visual-only and conflicting ratings retain their existing handling. Archive card identity, per-card dates/ratings, poster metadata and CSV fields are also checked individually. Source uncertainties remain flagged; the earlier browser-startup limitation has been resolved for representative local desktop/mobile checks.
 
-PASS: 189 source HTML pages / 5,411 local references and 184 public HTML pages / 5,278 local references checked, with zero broken local links or missing assets. All 168 original SHA256 hashes match. The 193-file public folder and ZIP match the static allowlist and current source bytes. JavaScript syntax, archive filtering and representative Chrome desktop/mobile checks pass. External Instagram availability and live-host rendering remain unverified.
+PASS: 190 source HTML pages / 5,440 local references and 185 public HTML pages / 5,307 local references checked, with zero broken local links or missing assets. All 168 original SHA256 hashes match. The 194-file public folder and ZIP match the static allowlist and current source bytes. JavaScript syntax, archive filtering and representative Chrome desktop/mobile checks pass. External Instagram availability and live-host rendering remain unverified.
 
 ## Validation scope
 
@@ -51,9 +53,9 @@ The local validator checks every HTML page and local hyperlink/asset path, one h
 
 All 159 crop thumbnails were visually inspected after extraction; they contain source movie artwork rather than Instagram interface, browser chrome, comments or detached review text. Crops retain their source proportions and are JPEG-encoded without enhancement or stretching. Original promotional text printed on actual movie artwork remains part of the artwork.
 
-The initial direct headless Chrome attempt failed to initialize rendering. Deployment preparation subsequently resolved local browser automation with Chrome DevTools and Node's built-in WebSocket. Desktop (1366px) and true mobile (390px) screenshots were visually inspected; no horizontal overflow was observed, the mobile menu opens/closes, and archive search/reset works with all 169 cards. A desktop menu-toggle visibility bug was corrected. This is a representative local smoke test, not verification of every article/device or a live host. External Instagram URL availability was not checked. Source flags still require owner review.
+The initial direct headless Chrome attempt failed to initialize rendering. Deployment preparation subsequently resolved local browser automation with Chrome DevTools and Node's built-in WebSocket. Desktop (1366px) and true mobile (390px) screenshots were visually inspected; no horizontal overflow was observed, the mobile menu opens/closes, and archive search/reset works with all 170 cards. A desktop menu-toggle visibility bug was corrected. This is a representative local smoke test, not verification of every article/device or a live host. External Instagram URL availability was not checked. Source flags still require owner review.
 
-Sitewide SEO follow-up: all 189 pages now have page-specific metadata and appropriate structured data. Indexing is withheld for 24 reviews with substantive source issues; three complete text-only reviews with missing-poster notes remain indexable. There are 151 indexable pages overall. Sitemap paths now contain only indexable pages; all noindex pages are deliberately excluded. The production origin remains unset. See SEO-AUDIT.md and seo-audit-report.csv.
+Sitewide SEO follow-up: all 190 pages now have page-specific metadata and appropriate structured data. Indexing is withheld for 24 reviews with substantive source issues; three complete text-only reviews with missing-poster notes remain indexable. There are 152 indexable pages overall. Sitemap paths now contain only indexable pages; all noindex pages are deliberately excluded. The production origin remains unset. See SEO-AUDIT.md and seo-audit-report.csv.
 
 ## Deployment
 

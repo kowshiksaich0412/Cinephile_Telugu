@@ -38,6 +38,7 @@ reviews/couple-friendly-review.html
 reviews/court-review.html
 reviews/daaku-maharaaj-review.html
 reviews/dacoit-review.html
+reviews/dada-review.html
 reviews/darling-review.html
 reviews/deadpool-wolverine-review.html
 reviews/deewana-review.html

@@ -1,6 +1,6 @@
 # Publish a movie review
 
-The current archive is text-only at the owner's request. All 159 extracted review posters and the sample poster asset were removed before the first website commit. Branding remains separate. There are 169 existing reviews; original dates, content and exact/provisional ratings are preserved.
+The current archive is text-only at the owner's request. All 159 extracted review posters and the sample poster asset were removed before the first website commit. Branding remains separate. There are 170 existing reviews; original dates, content and exact/provisional ratings are preserved.
 
 ## Add the source record
 
