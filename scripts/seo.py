@@ -11,7 +11,7 @@ BRAND='The Cinephile Telugu'
 DIRECTORIES=['.','reviews','movie-news','ott','box-office','cinema-analysis','editorials','exclusive','upcoming-movies','templates']
 CATEGORIES={'reviews':'Movie Reviews','movie-news':'Movie News','ott':'OTT Updates','box-office':'Box Office','cinema-analysis':'Cinema Analysis','editorials':'Editorials','exclusive':'Exclusive Articles','upcoming-movies':'Upcoming Movies'}
 POLICIES={
- 'index.html':('The Cinephile Telugu | Independent Movie Reviews','Independent cinema reviews by mr_cinephile_telugu, preserving original opinions, publication dates and ratings in a searchable movie review archive.'),
+ 'index.html':('Telugu Movie Reviews & Ratings | The Cinephile Telugu','Read independent Telugu and Malayalam movie reviews, ratings and verdicts from The Cinephile Telugu. Browse the archive by movie title and publication year.'),
  'about.html':('About The Cinephile Telugu','Meet The Cinephile Telugu, an independent cinema publication preserving the reviews and original opinions of mr_cinephile_telugu since October 2023.'),
  'contact.html':('Contact The Cinephile Telugu','Contact information for The Cinephile Telugu. Official channels for editorial enquiries, corrections and rights concerns are awaiting publication.'),
  'privacy-policy.html':('Privacy Policy','How The Cinephile Telugu handles privacy: this static website has no analytics, advertising cookies or accounts. Learn about hosting logs and external links.'),
@@ -109,13 +109,18 @@ def error_page_paths(text,base):
   return tag
  return re.sub(r'<(?:a|link|script|img)\b[^>]*>',rewrite,text)
 
+def review_headline(r):
+ return r.get('headline') or r['title']+' Review'
+
 def details(path,r=None):
  if r:
-  title=r['title']+' Review'
-  original=(r.get('intro') or r['sections'].get('12') or [r.get('excerpt') or next(t for texts in r['sections'].values() for t in texts)])[0]
+  title=review_headline(r)
+  original=r.get('excerpt') or (r.get('intro') or r['sections'].get('12') or [next(t for texts in r['sections'].values() for t in texts)])[0]
   rating=r.get('rating_label') or (str(r['rating'])+'/5' if r.get('rating') is not None else '')
-  description=shorten(title+(' ('+rating+')' if rating else '')+': '+original)
-  return title+' | '+BRAND,description,title
+  editorial_seo=r.get('seo',{})
+  description=editorial_seo.get('description') or shorten(title+(' ('+rating+')' if rating else '')+': '+original)
+  search_title=editorial_seo.get('title') or title
+  return search_title+' | '+BRAND,description,title
  if path in POLICIES:
   title,description=POLICIES[path]
   full=title if path=='index.html' else title+' | '+BRAND if BRAND not in title else title
@@ -124,7 +129,9 @@ def details(path,r=None):
   label=TEMPLATES[Path(path).name]+' Template — Unpublished'
   return label+' | '+BRAND,'Unpublished reusable '+TEMPLATES[Path(path).name].lower()+' template. Replace all example content and verify metadata before publishing an article.',label
  category=path.split('/')[0];label=CATEGORIES[category]
- if category=='reviews':description='Browse original movie reviews by mr_cinephile_telugu, sorted by publication date. Search movie names, filter years and read the original ratings and verdicts.'
+ if category=='reviews':
+  label='Movie Reviews & Ratings Archive'
+  description='Explore Telugu and Malayalam movie reviews from The Cinephile Telugu. Search movie titles, check original ratings and read each review\'s verdict.'
  else:description=label+' from '+BRAND+'. Articles coming soon; this section will contain original, sourced cinema coverage.'
  return label+' | '+BRAND,description,label
 
@@ -142,7 +149,7 @@ def schema(path,r,title,description,base,poster=None):
  if r:
   author={'@type':'Person','name':r.get('author','mr_cinephile_telugu')}
   if author['name']=='mr_cinephile_telugu':author['url']='https://www.instagram.com/mr_cinephile_telugu/'
-  entity={'@type':'Article','headline':r['title']+' Review','description':description,'datePublished':r['date'],'author':author,'publisher':publisher,'inLanguage':'en','articleSection':'Reviews','isPartOf':site_ref}
+  entity={'@type':'Article','headline':review_headline(r),'description':description,'datePublished':r['date'],'author':author,'publisher':publisher,'inLanguage':'en','articleSection':'Reviews','isPartOf':site_ref}
   if r.get('url'):entity['isBasedOn']=r['url']
   if poster:entity['image']=page_url(poster,base) if base else posixpath.relpath(poster,posixpath.dirname(path) or '.')
  elif path=='index.html':entity=dict(site,publisher=publisher,description=description)
@@ -159,7 +166,7 @@ def schema(path,r,title,description,base,poster=None):
   if path!='index.html' and path!='404.html' and not path.startswith('templates/'):
    trail=[('Home','index.html')]
    if r:trail.append(('Reviews','reviews/index.html'))
-   trail.append((r['title']+' Review' if r else title,path))
+   trail.append((review_headline(r) if r else title,path))
    graph.append({'@type':'BreadcrumbList','@id':url+'#breadcrumbs','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':page_url(p,base)} for i,(name,p) in enumerate(trail,1)]})
  return {'@context':'https://schema.org','@graph':graph}
 

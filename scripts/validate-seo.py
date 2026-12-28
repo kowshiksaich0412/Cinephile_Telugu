@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 from urllib.parse import urlsplit
 import argparse,json,re,xml.etree.ElementTree as ET
-from seo import ROOT,BRAND,Page,files,config,reviews,indexing_reason,page_url
+from seo import ROOT,BRAND,Page,files,config,reviews,indexing_reason,page_url,review_headline
 
 def audit(root=ROOT,production=False):
  base=config();data=reviews();errors=[];pending=[];titles=[];descriptions=[];indexable=[];rows=[]
@@ -42,7 +42,7 @@ def audit(root=ROOT,production=False):
    check(len(articles)==1,'expected one Article entity')
    if articles:
     article=articles[0]
-    check(article.get('headline')==r['title']+' Review','incorrect Article headline')
+    check(article.get('headline')==review_headline(r),'incorrect Article headline')
     check(article.get('datePublished')==r['date'],'original publication date changed')
     check(article.get('author',{}).get('name')==r.get('author','mr_cinephile_telugu'),'incorrect author')
     check(article.get('description')==description,'Article description differs from page')
@@ -50,6 +50,12 @@ def audit(root=ROOT,production=False):
     check('dateModified' not in article,'do not invent a modification date')
     if expected:check(article.get('mainEntityOfPage',{}).get('@id')==expected,'Article is not linked to its canonical page')
    check(page.meta.get('article:published_time')==[r['date']],'publication social metadata mismatch')
+   if r.get('headline'):check(page.h1==[r['headline']],'visible headline differs from the published review headline')
+   editorial_seo=r.get('seo',{})
+   if editorial_seo.get('title'):check(page.title==editorial_seo['title']+' | '+BRAND,'editorial search title missing')
+   if editorial_seo.get('description'):check(description==editorial_seo['description'],'editorial search description missing')
+   if r.get('rating') is not None:
+    check((r.get('rating_label') or r['rating']+'/5') in description,'published rating missing from search description')
    if r.get('rating_status')=='provisional':check('Provisional' in description and '<h2>Provisional rating</h2>' in text,'provisional score presented as final')
   elif not path.startswith('templates/'):check(not any(n.get('@type')=='Article' for n in nodes),'utility/category page mislabelled as an article')
   if base and eligible and path!='index.html':

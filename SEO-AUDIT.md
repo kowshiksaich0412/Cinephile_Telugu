@@ -1,66 +1,40 @@
-# Sitewide SEO audit
+# Search metadata and production SEO
 
-All 190 source/authoring HTML files have page-specific SEO metadata and are checked by `python scripts/validate-seo.py`. This includes 170 reviews, the homepage, category and policy pages, the not-found page and five local reusable templates. Templates and their demonstration artwork are excluded from the 185-page upload package. `seo-audit-report.csv` records the title, description, indexing decision, structured-data types and outstanding production requirements for every page.
+The verified live site is https://cinephiletelugu.vercel.app. This origin was read from the GitHub repository homepage setting and checked against live HTTP responses on 28 December 2026. The homepage and existing .html review URLs returned HTTP 200 without changing their paths. Before this release the live sitemap was empty and canonical URLs were absent; this release configures the real origin and generates them.
 
-## Verification results
+## Search phrases and page intent
 
-PASS: all 190 source pages and 185 deployed HTML pages pass local SEO checks. All 5,440 source and 5,307 deployed local links/assets resolve; source content, dates, ratings and 168 original screenshot hashes pass their existing checks. The 194-file public folder and ZIP match the explicit allowlist and current source bytes. SEO regeneration is byte-identical on a second pass. URL/subpath, indexing, provisional-rating and breadcrumb identity regressions pass. Production validation correctly refuses to pass while site_url is unset. No live search-engine, social crawler or hosted rendering check is claimed.
+| Page | Main search phrase | Supporting terms used naturally |
+| --- | --- | --- |
+| Homepage | Telugu movie reviews | Malayalam movie reviews, ratings, verdicts |
+| Review archive | movie reviews and ratings | search movie titles, original ratings, publication year |
+| Hail Mary | Hail Mary Malayalam movie review | Hail Mary rating, Kunchacko Boban, investigative thriller |
+| Cosmic Samson | Cosmic Samson Malayalam movie review | Cosmic Samson rating, Sandeep Pradeep, superhero fantasy |
 
-## Completed
+The new reviews have descriptive visible movie-review headings, language-specific search titles, and individually written descriptions containing the supplied actor names, exact ratings and balanced verdicts. Hail Mary's description is 154 characters; Cosmic Samson's is 159. These are editorial lengths, not fixed limits imposed by search engines. Neither publication dates nor unsupported release details are used to invent release-year keywords.
 
-- Unique, descriptive titles and original-content-based descriptions. Review descriptions include the movie title and original rating where supplied, without cutting words mid-sentence or inventing opinions. Unrated reviews remain unrated; Avengers: Doomsday and DADA stay explicitly provisional.
-- Matching Open Graph and Twitter text, page types, locale and author metadata. Existing review posters have sharing-image descriptions, exact dimensions and MIME types. Wide, sufficiently large artwork uses a large-image Twitter card; smaller or portrait posters use a summary card. No stock posters, new logos or invented sharing artwork were generated.
-- Correct Article structured data on all 170 reviews, retaining the original or owner-confirmed publication date, author, publisher and original Instagram source where supplied. Publisher, website, about, contact, collection and general webpage entities match the appropriate pages. No fake aggregate ratings, final ratings, publication times, update dates, release dates or movie credits were added.
-- Visible breadcrumbs, one h1 per page, accessible image text and explicit image dimensions to reserve the correct aspect ratio. Existing layout, styling, review content and responsive CSS are preserved. Source-verification and copy-editing boilerplate is marked to avoid dominating generated search snippets.
-- Consistent indexing policy: **152 indexable pages, 38 intentionally noindex**. The latter are 24 reviews with unresolved content/credit/rating issues, seven empty editorial categories, five unpublished templates, the placeholder contact page and 404.html. A missing poster alone no longer excludes a complete text review from search; Scene, Aakasamlo Oka Tara and Alias Rukmini are indexable.
-- Robots rules allow crawlers to read page-level noindex directives. The old template crawl block was removed. Private source folders remain excluded by the deployment allowlist; robots rules are not used as a privacy mechanism.
-- `sitemap-pending-paths.txt` contains only the 152 indexable paths. Templates, empty categories, 404, placeholder contact content and reviews withheld for substantive source verification are excluded. No false modification dates or priority/change-frequency claims are emitted.
-- Static SEO regeneration and regression checks. Movie review regeneration reapplies SEO automatically so later imports do not silently remove metadata. The live website has no runtime build, backend, API requests or CMS dependency.
+The homepage and archive have distinct titles and descriptions. Other review descriptions use their existing review excerpts, preserving their published scores and provisional labels. Open Graph and Twitter descriptions match each page's search description. Catalog fields `headline`, `seo.title` and `seo.description` preserve editorial metadata across regeneration.
 
-## Production URL still required
+[Google's title guidance](https://developers.google.com/search/docs/appearance/title-link) recommends concise, descriptive page titles and avoiding keyword stuffing. [Google's description guidance](https://developers.google.com/search/docs/appearance/snippet) recommends relevant page summaries rather than keyword lists. Google [does not use meta-keyword tags](https://developers.google.com/search/docs/crawling-indexing/special-tags); search phrases are incorporated into meaningful titles, headings, descriptions and links. No obsolete meta-keyword tag or invented rating markup is added.
 
-`seo-config.json` currently has `"site_url": null` because no actual production URL has been supplied. The audit deliberately does not report production readiness. No canonical domain, social URL or fake sitemap URL has been invented.
+## Production implementation
 
-Set `site_url` to the actual HTTPS site root, including any GitHub Pages repository subpath, then run:
+- All 192 source HTML pages have unique page titles and descriptions. The upload package contains 187 HTML pages and 196 files.
+- All 172 reviews retain their source-supported content, authors, original or new website publication dates, exact ratings and provisional status. Article structured data uses the visible review headline.
+- Eligible public pages have absolute canonical URLs and matching og:url values. Article, publisher, website and breadcrumb identities use the verified origin.
+- sitemap.xml contains exactly 154 indexable URLs. robots.txt advertises https://cinephiletelugu.vercel.app/sitemap.xml.
+- The 38 intentionally noindex source pages comprise 24 reviews with unresolved source details, seven empty categories, five local templates, the placeholder contact page and the 404 page. Excluding local templates leaves 33 noindex pages in the public package.
+- Canonical URLs for directory indexes use the directory URL. Review paths retain the verified .html format. The 404 page has no canonical and uses root-aware assets and navigation.
+- Text-only pages remain text-only. No unsupplied posters, social artwork, official logo, credits, aggregate scores or reviewRating fields are invented.
+- Private source screenshots, draft files, inspection captures, audit data, configuration, authoring scripts and templates are excluded from the public package. The publishing catalog is tracked authoring input and is not fetched by the website.
 
-```text
-python scripts/optimize-seo.py
-python scripts/validate-seo.py --production
-python scripts/validate-site.py
-```
-
-This adds absolute canonical URLs, matching og:url values, absolute poster URLs, stable publisher/website identifiers, page-linked Article entities and BreadcrumbList markup, and creates the real XML sitemap plus its robots.txt reference. Directory index pages canonicalize to the corresponding directory URL; repository subpaths are retained. Placeholder domains are rejected. Without a configured origin, local metadata and relative poster references remain available, while URL-dependent properties are explicitly pending.
-
-Run `python scripts/prepare-deployment.py` after configuration to build fresh allowlisted output and perform release/HTTP checks; see DEPLOYMENT.md. Staged promotion supports rollback and removes temporary build folders afterward. Validate both source and deployment copies:
+## Verification and publishing
 
 ```text
-python scripts/validate-seo.py --root dist --production
-python scripts/validate-site.py
+python scripts/render-reviews.py
+python scripts/prepare-deployment.py
 ```
 
-If using repository-subpath hosting, make sure robots.txt is actually served where the search engine expects it at the host root; a file beneath a repository path does not configure the whole origin. Verify the host's HTTPS redirects and actual HTTP 404 response after deployment. Submit the finished sitemap and inspect representative live pages in Search Console and Google's Rich Results Test. These hosted checks cannot be claimed from local files.
+Release preparation validates source content and dates, exact ratings, archive ordering, the latest six homepage entries, all local links/assets, production SEO, allowlisted folder/ZIP parity, HTTP directory indexes, custom missing-page responses and exclusion of private files. Optional local checks cover canonical URL subpaths, indexing decisions, provisional scores, breadcrumb identity and repeatable SEO output. Browser checks cover desktop and true 390px mobile rendering, menu behavior and archive search/reset.
 
-## Remaining source and asset requirements
-
-The 24 remaining source-verification notes concern substantive content, credit or rating uncertainty. Poster-availability notes were removed because the owner explicitly requested an image-free archive. Resolve those entries before enabling their indexing. Add real articles before indexing empty categories and official contact details before indexing the contact page. Templates must remain noindex after copying until their placeholder content is fully replaced.
-
-The official `assets/images/logo.png` and a supplied brand sharing image are unavailable. No replacement logo was generated. Text-only reviews and non-review pages therefore have text-only social previews; review posters are used only where actually available. No article body images were added to text-only categories. Local Chrome desktop/390px mobile smoke tests now pass, including mobile-menu and archive search/reset behavior, superseding the earlier browser-startup limitation. Live crawler/social-platform and hosting checks still require the uploaded site.
-
-## Future publishing
-
-Keep real review source records in the existing authoring data and `.local/manual-reviews.json`, regenerate the HTML and re-run the SEO audit. A completely new, unregistered article is rejected before automatic SEO rewriting, so existing authored metadata cannot be silently replaced with generic category metadata. The site can still be edited manually as static HTML; copied templates contain comments reminding authors to replace metadata, dates and placeholders. Local scripts, configuration, reports, drafts and screenshots are excluded from public output.
-
-## Reference guidance
-
-- [Google: descriptive and concise title links](https://developers.google.com/search/docs/appearance/title-link)
-- [Google: relevant page-specific descriptions](https://developers.google.com/search/docs/appearance/snippet)
-- [Google: canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
-- [Google: Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
-- [Google: BreadcrumbList](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
-- [Google: noindex directives must be crawlable](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
-- [Google: XML sitemap requirements](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-- [Open Graph protocol](https://ogp.me/)
-
-Deployment packaging follow-up: the 185-page public package has 152 indexable pages and 33 intentionally noindex pages; the source audit additionally covers five local-only templates. The 404 page now uses site-root/subfolder-aware paths. Live host redirects, TLS and response headers remain checks for after upload.
-
-Text-only release update: the owner requested removal of every existing review image before Git push. All 159 extracted posters and the sample review image are deleted; body/card images and Open Graph/Twitter/Article image references are removed. Every review remains readable with its original date and rating. No replacement posters or image placeholders are used. The sanitized review-catalog.json is authoring input only and contains no private screenshot paths or crop coordinates.
+After the Git push, verify the new review URLs, canonical/social metadata, robots.txt and the production sitemap on the live host. Search Console submission and actual search impressions require the owner's search property access; they are not claimed by local validation. Search engines choose their own result titles/snippets and ranking.

@@ -4,7 +4,7 @@ The site is entirely static. Upload the contents of `dist/`, or unzip `public-si
 
 ## Prepared output
 
-The image-free upload folder contains 170 standalone reviews, the homepage, editorial/category and policy pages, a custom 404 page, shared CSS/JavaScript, branding assets, robots.txt, sitemap.xml and an optional `_headers` file supported by Netlify/Cloudflare Pages. Reusable templates and their demonstration artwork remain in the authoring workspace and are not uploaded. Original screenshots, private drafts, import data, reports, configuration, scripts and caches are excluded by an explicit file allowlist.
+The image-free upload folder contains 172 standalone reviews, the homepage, editorial/category and policy pages, a custom 404 page, shared CSS/JavaScript, branding assets, robots.txt, sitemap.xml and an optional `_headers` file supported by Netlify/Cloudflare Pages. Reusable templates and their demonstration artwork remain in the authoring workspace and are not uploaded. Original screenshots, private drafts, import data, reports, configuration, scripts and caches are excluded by an explicit file allowlist.
 
 ## Preview upload — no production URL required
 
@@ -14,14 +14,14 @@ python scripts/prepare-deployment.py --preview
 
 This optimizes static SEO, checks the source, safely replaces `dist/` and `public-site.zip`, checks the public package, and runs a temporary loopback HTTP test. It preserves original publication dates and ratings. The temporary test server is not shipped and is not a website runtime dependency.
 
-The current `site_url` is not configured. The package can be uploaded to obtain a provider's public URL, including a free hosted URL; no purchased domain is required. Preview readiness does **not** mean absolute canonical/social URLs and the production sitemap have been finalized. No fictional URL is inserted.
+The verified production `site_url` is `https://cinephiletelugu.vercel.app`. Normal releases use `python scripts/prepare-deployment.py` and enforce production SEO validation. Preview mode is available for checkouts where a production URL has not been configured.
 
 ## Final production preparation
 
-After the intended public URL is known, replace the uppercase value below with that actual HTTPS site root, including any repository subfolder:
+The production origin was verified using the GitHub repository homepage setting and live HTTP requests on 28 December 2026. To configure this origin explicitly:
 
 ```text
-python scripts/prepare-deployment.py --site-url "YOUR_ACTUAL_HTTPS_SITE_URL"
+python scripts/prepare-deployment.py --site-url "https://cinephiletelugu.vercel.app"
 ```
 
 The command saves the real URL in `seo-config.json`, creates absolute canonical/social/schema URLs and the XML sitemap, enforces production SEO checks, rebuilds the package and verifies it again. It refuses missing or placeholder production URLs unless `--preview` is explicitly used. Once configured, subsequent releases can use:
@@ -55,8 +55,8 @@ Verify the live homepage, archive, a nested review, a poster and an unknown deep
 
 Review posters were removed at the owner’s request and no placeholders are shipped. The missing official logo/contact information and unresolved source-verification flags remain documented in SEO-AUDIT.md. Existing wordmark branding is retained; no replacement logo or ratings have been invented. Pages with substantive unresolved source issues and empty categories remain intentionally noindex.
 
-Local Chrome browser checks now pass at 1366px desktop and a true 390px mobile viewport. Screenshots were visually inspected; mobile navigation opens/closes and archive search/reset works with all 170 review cards. A desktop-only menu-toggle visibility bug found during that test was fixed. The earlier browser-startup limitation was resolved for this local test using Chrome DevTools and Node's built-in WebSocket, with no installed browser framework or hosting dependency. This smoke test covers representative pages, not every page/device or the live host. On this Windows authoring machine it can be repeated with `node .local/check-browser-deployment.cjs` after preparing dist/. Its screenshots and results remain private.
+Local Chrome browser checks now pass at 1366px desktop and a true 390px mobile viewport. Screenshots were visually inspected; mobile navigation opens/closes and archive search/reset works with all 172 review cards. A desktop-only menu-toggle visibility bug found during that test was fixed. The earlier browser-startup limitation was resolved for this local test using Chrome DevTools and Node's built-in WebSocket, with no installed browser framework or hosting dependency. This smoke test covers representative pages, not every page/device or the live host. On this Windows authoring machine it can be repeated with `node .local/check-browser-deployment.cjs` after preparing dist/. Its screenshots and results remain private.
 
 References: [Netlify publish-folder configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/), [Netlify custom headers](https://docs.netlify.com/manage/routing/headers/), [Cloudflare static routing and 404 behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 
-Repository publishing update: all review image files and references have been removed. The package now contains 194 files / 185 public HTML pages. The 170-review publishing catalog and static renderer work without private import material; see PUBLISHING.md. Git commits exclude source screenshots, private import audit data, browser captures, dist/ and ZIP files.
+Repository publishing update: all review image files and references have been removed. The package now contains 196 files / 187 public HTML pages. The 172-review publishing catalog and static renderer work without private import material; see PUBLISHING.md. Git commits exclude source screenshots, private import audit data, browser captures, dist/ and ZIP files.

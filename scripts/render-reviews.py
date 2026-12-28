@@ -2,6 +2,7 @@
 from pathlib import Path
 from datetime import date
 import html,json,re,subprocess,sys
+from seo import review_headline
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return (ROOT/path).read_text(encoding='utf-8')
 def save(path,text):
@@ -73,26 +74,26 @@ for r in base:
  info='<section class="movie-credits"><h2>Movie information</h2><div class="table-wrap"><table><tbody>'+''.join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k,v in credits.items())+'</tbody></table></div></section>'
  notice='<aside class="verification-note"><strong>Source verification required</strong><ul>'+''.join('<li>'+e(m)+'</li>' for m in r['missing'])+'</ul></aside>' if r['missing'] else ''
  related=[s for s in sorted(base,key=lambda s:s.get('date') or '',reverse=True) if s['slug']!=r['slug']][:2]
- links='<section class="related"><h2>Related reviews</h2><ul>'+''.join(f'<li><a href="{s["slug"]}-review.html">{e(s["title"])} Review</a></li>' for s in related)+'</ul></section>'
+ links='<section class="related"><h2>Related reviews</h2><ul>'+''.join(f'<li><a href="{s["slug"]}-review.html">{e(review_headline(s))}</a></li>' for s in related)+'</ul></section>'
  original=f'<p><a href="{e(r["url"])}" rel="noopener">View original Instagram post</a></p>' if r.get('url') else ''
  byline=e(r.get('author',owner))+(f' · Instagram publisher: {owner}' if r.get('author') and r.get('source_kind')!='manual' else '')
  eyebrow='Movie review' if r.get('source_kind')=='manual' else 'Original Instagram review'
  date_label='Published' if r.get('source_kind')=='manual' else 'Originally published'
- main=f'<main id="main" class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Reviews</a> / {e(r["title"])}</nav><article class="article-body imported-review"><header class="article-heading"><span class="eyebrow">Original Instagram review</span><h1>{e(r["title"])} Review</h1><p class="meta">Originally published {published(r)}</p><p class="meta">By {byline}</p></header>{poster}{info}{notice}<div class="original-review">{body}</div>{original}{links}<p class="source-note">Original opinions and language preserved. Spelling, punctuation and grammar may be lightly corrected. Only sections supported by the source are shown.</p><a class="read" href="index.html">Back to Reviews</a></article></main>'
+ main=f'<main id="main" class="container"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Reviews</a> / {e(r["title"])}</nav><article class="article-body imported-review"><header class="article-heading"><span class="eyebrow">Original Instagram review</span><h1>{e(review_headline(r))}</h1><p class="meta">Originally published {published(r)}</p><p class="meta">By {byline}</p></header>{poster}{info}{notice}<div class="original-review">{body}</div>{original}{links}<p class="source-note">Original opinions and language preserved. Spelling, punctuation and grammar may be lightly corrected. Only sections supported by the source are shown.</p><a class="read" href="index.html">Back to Reviews</a></article></main>'
  main=main.replace('<span class="eyebrow">Original Instagram review</span>',f'<span class="eyebrow">{eyebrow}</span>').replace('Originally published ',date_label+' ')
- save(r['path'],metadata(article_start,r['title']+' Review',r['excerpt'],r)+main+article_end)
+ save(r['path'],metadata(article_start,review_headline(r),r['excerpt'],r)+main+article_end)
 
 ordered=sorted(base,key=lambda r:r.get('date') or '',reverse=True)
 dated=[r for r in ordered if r.get('date')]
 def card(r,prefix='',filterable=False):
  attrs=f' data-review data-title="{e(r["title"].lower())}" data-year="{r["date"][:4] if r.get("date") else r.get("publication_year","unverified")}" data-date-status="{"dated" if r.get("date") else "unverified"}"' if filterable else ''
  poster=f'<a href="{prefix+r["path"]}"><img class="poster-small" src="{prefix+r["poster"]}" alt="{e(r["title"])} poster artwork" loading="lazy"></a>' if r.get('poster') else ''
- return f'<article class="listing review-listing"{attrs}>{poster}<div><h3><a href="{prefix+r["path"]}">{e(r["title"])} Review</a></h3><p>{e(r["excerpt"])}</p><div class="meta">{published(r)}{ " · "+e(rating_label(r)) if r.get("rating") is not None else ""}</div><a class="read" href="{prefix+r["path"]}">Read Full Review</a></div></article>'
+ return f'<article class="listing review-listing"{attrs}>{poster}<div><h3><a href="{prefix+r["path"]}">{e(review_headline(r))}</a></h3><p>{e(r["excerpt"])}</p><div class="meta">{published(r)}{ " · "+e(rating_label(r)) if r.get("rating") is not None else ""}</div><a class="read" href="{prefix+r["path"]}">Read Full Review</a></div></article>'
 years=sorted({r['date'][:4] for r in dated},reverse=True)
 options=''.join(f'<option value="{y}">{y}</option>' for y in years)
 undated=sorted([r for r in ordered if not r.get('date')],key=lambda r:r['title'].casefold())
 if undated:options+='<option value="unverified">Date verification pending</option>'
-body=f'<main id="main" class="container"><div class="page-heading"><span class="eyebrow">The Cinephile Telugu</span><h1>Reviews</h1><p>The original reviews of {owner}, preserved in publication order.</p></div><p>{len(base)} reviews in the archive, ordered by publication date.</p><form class="review-filters" role="search" hidden><div><label for="review-search">Search movie name</label><input id="review-search" type="search" autocomplete="off" placeholder="Enter a movie name"></div><div><label for="review-year">Publication year</label><select id="review-year"><option value="all">All years</option>{options}</select></div><button type="reset">Clear filters</button></form><p id="review-results" class="meta" role="status" aria-live="polite" hidden></p><div class="category-list">'
+body=f'<main id="main" class="container"><div class="page-heading"><span class="eyebrow">The Cinephile Telugu</span><h1>Movie Reviews</h1><p>Independent movie reviews, original ratings and verdicts by {owner}. Search the archive by movie title or publication year.</p></div><p>{len(base)} reviews in the archive, ordered by publication date.</p><form class="review-filters" role="search" hidden><div><label for="review-search">Search movie name</label><input id="review-search" type="search" autocomplete="off" placeholder="Enter a movie name"></div><div><label for="review-year">Publication year</label><select id="review-year"><option value="all">All years</option>{options}</select></div><button type="reset">Clear filters</button></form><p id="review-results" class="meta" role="status" aria-live="polite" hidden></p><div class="category-list">'
 for year in years:
  body+=f'<section class="review-year" data-year-group="{year}"><h2>{year}</h2>'+''.join(card(r,'../',True) for r in dated if r['date'].startswith(year))+'</section>'
 if undated:body+='<section class="review-year" data-year-group="unverified"><h2>Date verification pending</h2>'+''.join(card(r,'../',True) for r in undated)+'</section>'
@@ -100,10 +101,10 @@ body+='</div></main>'
 body=body.replace('data-year-group="unverified"','id="date-verification" data-year-group="unverified"')
 save('reviews/index.html',metadata(archive_start,'Reviews archive','Original cinema reviews by mr_cinephile_telugu, with original publication dates, exact ratings and year-wise search.')+body+archive_end)
 
-top=dated[0];latest=''.join(f'<article class="brief"><span class="eyebrow">Review</span><h3><a href="{r["path"]}">{e(r["title"])} Review</a></h3>{published(r)}</article>' for r in dated[:4])
-right='<section class="side-section"><h2>Latest Reviews</h2>'+''.join(f'<h3><a href="{r["path"]}">{e(r["title"])} Review</a></h3>' for r in dated[:3])+'</section>'
+top=dated[0];latest=''.join(f'<article class="brief"><span class="eyebrow">Review</span><h3><a href="{r["path"]}">{e(review_headline(r))}</a></h3>{published(r)}</article>' for r in dated[:4])
+right='<section class="side-section"><h2>Latest Reviews</h2>'+''.join(f'<h3><a href="{r["path"]}">{e(review_headline(r))}</a></h3>' for r in dated[:3])+'</section>'
 for title in ['Trending Stories','OTT Updates','Box Office Updates']:right+=f'<section class="side-section"><h2>{title}</h2><p>Articles coming soon.</p></section>'
-body=f'<main id="main" class="container"><div class="edition"><span>INDEPENDENT VOICES. A SHARED LOVE OF CINEMA.</span><span>THE ORIGINAL REVIEW ARCHIVE</span></div><div class="news-grid"><aside class="latest"><h2 class="column-title">Latest Reviews</h2>{latest}</aside><section class="lead-column"><article class="lead-story"><span class="eyebrow">From the review archive</span><h1><a href="{top["path"]}">{e(top["title"])} Review</a></h1><p class="lead-description">{e(top["excerpt"])}</p><div class="meta">Originally published {published(top)}</div><a class="read" href="{top["path"]}">Read Full Review</a></article><h2 class="column-title">Latest Movie News</h2><p>Articles coming soon.</p><div class="editor-note"><span class="eyebrow">Our perspective</span><p>Cinema deserves a conversation.<br>Thoughtful writing. An independent voice.</p><a href="editorial-policy.html">Read our editorial policy</a></div></section><aside class="right-column">{right}</aside></div><div class="home-sections">'
+body=f'<main id="main" class="container"><div class="edition"><span>INDEPENDENT VOICES. A SHARED LOVE OF CINEMA.</span><span>THE ORIGINAL REVIEW ARCHIVE</span></div><div class="news-grid"><aside class="latest"><h2 class="column-title">Latest Reviews</h2>{latest}</aside><section class="lead-column"><article class="lead-story"><span class="eyebrow">From the review archive</span><h1><a href="{top["path"]}">{e(review_headline(top))}</a></h1><p class="lead-description">{e(top["excerpt"])}</p><div class="meta">Originally published {published(top)}</div><a class="read" href="{top["path"]}">Read Full Review</a></article><h2 class="column-title">Latest Movie News</h2><p>Articles coming soon.</p><div class="editor-note"><span class="eyebrow">Our perspective</span><p>Cinema deserves a conversation.<br>Thoughtful writing. An independent voice.</p><a href="editorial-policy.html">Read our editorial policy</a></div></section><aside class="right-column">{right}</aside></div><div class="home-sections">'
 for c,title in [('movie-news','Movie News'),('reviews','Latest Reviews'),('ott','OTT Updates'),('box-office','Box Office'),('cinema-analysis','Cinema Analysis')]:
  body+=f'<section class="home-section"><div class="section-title"><h2>{title}</h2><a href="{c}/index.html">View All{" Reviews" if c=="reviews" else ""}</a></div>'
  body+=''.join(card(r) for r in dated[:6]) if c=='reviews' else '<p class="listing">Articles coming soon.</p>'

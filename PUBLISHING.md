@@ -1,12 +1,13 @@
 # Publish a movie review
 
-The current archive is text-only at the owner's request. All 159 extracted review posters and the sample poster asset were removed before the first website commit. Branding remains separate. There are 170 existing reviews; original dates, content and exact/provisional ratings are preserved.
+The current archive is text-only at the owner's request. All 159 extracted review posters and the sample poster asset were removed before the first website commit. Branding remains separate. There are 172 existing reviews; original dates, content and exact/provisional ratings are preserved.
 
 ## Add the source record
 
 Edit `review-catalog.json`. Add one record with the same fields as an existing manual review (Avengers: Doomsday). Set:
 
 - `title`, a unique lowercase hyphenated `slug`, and `path` equal to `reviews/SLUG-review.html`.
+- Optional `headline` for a descriptive visible heading. Optional `seo.title` controls the search title before the publisher suffix; `seo.description` supplies a concise, source-supported summary. Include the exact rating, its provisional status when applicable, and relevant movie/language terms naturally. Keep descriptions readable rather than listing keywords. Without overrides, descriptions use the existing review excerpt.
 - `date` to the actual publication date in YYYY-MM-DD format. Never use the screenshot capture date. Set `source_kind` to `manual` for a new website review.
 - The real author and the original review paragraphs under the supported numbered `sections`. Only sections with source content are required. `intro`, `credits`, `additional` and `emphasis` are optional; do not invent missing details.
 - `rating` to the exact published five-point value as a string, or null when unrated. Set `rating_status` to `provisional` and include “Provisional” in `rating_label` while a score is provisional. No rounding or inferred ratings.
