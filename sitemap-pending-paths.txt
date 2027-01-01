@@ -153,3 +153,4 @@ reviews/viswanath-sons-review.html
 reviews/war-2-review.html
 reviews/with-love-review.html
 reviews/zebra-review.html
+wrapped-2026.html

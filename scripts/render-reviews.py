@@ -111,6 +111,7 @@ for c,title in [('movie-news','Movie News'),('reviews','Latest Reviews'),('ott',
  body+='</section>'
 if undated:body=body.replace('<div class="home-sections">',f'<p class="source-note">{len(undated)} reviews from 2026 show only relative dates and await exact-date verification. Latest selections use complete publication dates. <a href="reviews/index.html#date-verification">Browse those reviews in the archive</a>.</p><div class="home-sections">')
 if top.get('source_kind')=='manual':body=body.replace('Originally published ','Published ')
+body=body.replace('<div class="news-grid">',"<section class=\"wrap-home\"><div><span class=\"wrap-kicker\">Year in review</span><h2>2026 Wrapped.</h2><p>Our best films, performances, songs and biggest disappointments of 2026.</p></div><a class=\"wrap-button\" href=\"wrapped-2026.html\">Explore the 2026 Wrapped →</a></section><div class=\"news-grid\">",1)
 save('index.html',home_start+body+'</div></main>'+home_end)
 
 

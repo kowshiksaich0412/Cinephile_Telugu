@@ -11,6 +11,7 @@ BRAND='The Cinephile Telugu'
 DIRECTORIES=['.','reviews','movie-news','ott','box-office','cinema-analysis','editorials','exclusive','upcoming-movies','templates']
 CATEGORIES={'reviews':'Movie Reviews','movie-news':'Movie News','ott':'OTT Updates','box-office':'Box Office','cinema-analysis':'Cinema Analysis','editorials':'Editorials','exclusive':'Exclusive Articles','upcoming-movies':'Upcoming Movies'}
 POLICIES={
+ 'wrapped-2026.html':("2026 Wrapped: Best Movies, Performances & Songs","Explore The Cinephile Telugu’s 2026 Wrapped: top Telugu and non-Telugu films, standout male and female performances, monthly songs and biggest disappointments."),
  'index.html':('Telugu Movie Reviews & Ratings | The Cinephile Telugu','Read independent Telugu and Malayalam movie reviews, ratings and verdicts from The Cinephile Telugu. Browse the archive by movie title and publication year.'),
  'about.html':('About The Cinephile Telugu','Meet The Cinephile Telugu, an independent cinema publication preserving the reviews and original opinions of mr_cinephile_telugu since October 2023.'),
  'contact.html':('Contact The Cinephile Telugu','Contact information for The Cinephile Telugu. Official channels for editorial enquiries, corrections and rights concerns are awaiting publication.'),
